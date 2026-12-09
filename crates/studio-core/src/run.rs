@@ -83,8 +83,10 @@ pub fn run_report(
     };
 
     // A grandchild may keep a pipe open after the process exits; stop waiting at the deadline.
-    let wait = deadline.saturating_duration_since(Instant::now());
-    let (Ok(stdout), Ok(stderr)) = (stdout.recv_timeout(wait), stderr.recv_timeout(wait)) else {
+    let Ok(stdout) = stdout.recv_timeout(deadline.saturating_duration_since(Instant::now())) else {
+        return Err(timed_out);
+    };
+    let Ok(stderr) = stderr.recv_timeout(deadline.saturating_duration_since(Instant::now())) else {
         return Err(timed_out);
     };
     let detail = String::from_utf8_lossy(&stderr).into_owned();

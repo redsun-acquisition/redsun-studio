@@ -146,3 +146,12 @@ fn finds_no_environment() {
     };
     assert!(expected.ends_with(r".venv\Scripts\python.exe"));
 }
+
+/// Return at the limit when a grandchild keeps the pipes open after the process exits.
+#[test]
+fn returns_within_the_limit_when_a_grandchild_holds_the_pipes() {
+    let start = Instant::now();
+    let result = run(&["0", "-", "0", "0", "10"], Duration::from_secs(2));
+    assert_eq!(result.err(), Some(Failure::TimedOut { seconds: 2 }));
+    assert!(start.elapsed() < Duration::from_secs(3));
+}
