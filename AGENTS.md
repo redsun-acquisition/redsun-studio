@@ -79,7 +79,8 @@ session file for `check`.
 - Every failure is a named case of `Failure` with its own sentence on the
   screen. An error that is not one of those cases shows the single sentence
   `Redsun Studio could not read this folder.` with the error as its detail.
-- The submodule pin moves in a commit of its own.
+- The submodule pin moves in a commit that holds the pin and only the changes
+  the move needs.
 
 ## Conventions
 

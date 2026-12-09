@@ -4,7 +4,7 @@ description: Use this skill when redsun-studio has to read a newer redsun, for e
 compatibility: Needs git, Rust, Node and uv on Windows, and network access to fetch redsun.
 ---
 
-Rules and check commands are in `AGENTS.md`, including the invariant that the pin moves in a commit of its own. Work on a branch named by the convention there.
+Rules and check commands are in `AGENTS.md`, including the invariant that the pin moves in a commit that holds only the pin and the changes the move needs. Work on a branch named by the convention there.
 
 - [ ] Check out the new commit in `vendor/redsun`: `git -C vendor/redsun fetch`, then `git -C vendor/redsun checkout <commit>`.
 - [ ] Open `crates/redsun-reports/src/lib.rs`. If redsun moved a schema file under `vendor/redsun/schemas`, fix the three `schema` paths there.
@@ -16,7 +16,7 @@ Rules and check commands are in `AGENTS.md`, including the invariant that the pi
 - [ ] Run the workspace tests and `npx tsc --noEmit`, as listed in `AGENTS.md`.
 - [ ] Where a type changed, update `src/messages.ts` or the screen in `src/`. Walk the screen with the `running-the-app` skill.
 - [ ] In `AGENTS.md`, change the commit named in the `vendor/redsun` row of the layout table.
-- [ ] Commit the pin, the saved reports, the bindings and the edits they needed as one commit, with nothing unrelated in it.
+- [ ] Commit the pin, the saved reports, the bindings and the edits they needed as one commit, with nothing unrelated in it. The pin is not committed alone because the workspace would not build between two commits.
 
 ## Gotchas
 

@@ -24,7 +24,8 @@ Ask before each install: "Install <name>? It <what it does>." Install only on a 
 - Repository: `github.com/rtk-ai/rtk`. Licence: Apache-2.0, with one component (the pipeline engine) under BUSL-1.1.
 - Install: `winget install rtk-ai.rtk`, then `rtk init -g` to connect it to Claude Code. Restart the agent afterwards.
 - Runs a hook that rewrites each shell command the agent runs. It is not a session-start hook.
-- Works with 18 agents. The README lists the `rtk init` option for each.
+- `rtk init -g` also offers to set up `rtk-proxy`, a separate daemon under BUSL-1.1 that works on the agent's provider API traffic, not on shell output. The README says `rtk claude` starts it. The person can decline the offer.
+- Works with many agents. The README lists the setup command for each.
 
 ### humanizer
 
@@ -48,7 +49,7 @@ Ask before each install: "Install <name>? It <what it does>." Install only on a 
 - Repository: `github.com/JuliusBrussee/caveman`. Licence: Apache-2.0.
 - Install in Claude Code: `claude plugin marketplace add JuliusBrussee/caveman && claude plugin install caveman@caveman`.
 - Runs Node scripts through hooks at session start, at subagent start, on every prompt and at session end.
-- The skill alone, without the local proxy, is `npx skills add JuliusBrussee/caveman -g`. The README's first command, `npx @caveman-ai/cli@latest`, sets up every agent it finds on the machine and the proxy as well, so use one of the two above instead.
+- The skill alone, without the local proxy, is `npx skills add JuliusBrussee/caveman -g`. The README's first command, `npx @caveman-ai/cli@latest`, sets up every agent it finds on the machine and the proxy as well, so use the plugin command or the skill-only command above instead.
 - Works with Codex, Gemini CLI, OpenCode and others; see its `INSTALL.md`.
 
 ## Gotchas
