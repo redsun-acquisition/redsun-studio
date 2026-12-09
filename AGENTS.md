@@ -23,6 +23,20 @@ submodule does not build.
 No build or check command exists yet. Later changes add each command here
 as it becomes runnable.
 
+## A session folder to test against
+
+Make it outside the repository, in an empty folder such as `session-a`, with
+the redsun commit from `git -C vendor/redsun rev-parse HEAD`:
+
+```bash
+uv init --bare --python 3.11
+uv add "redsun @ git+https://github.com/redsun-acquisition/redsun@<full commit hash>"
+```
+
+Run `uv run --no-sync python -m redsun plugins` in it to get a real report.
+`redsun --example` opens a window and prints no report, so write a small
+session file for `check`.
+
 ## Invariants
 
 - Studio never imports redsun and never parses standard error. It runs the
