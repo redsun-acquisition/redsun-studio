@@ -10,6 +10,7 @@ contributors. No other file restates them.
 | --- | --- |
 | `Cargo.toml` | Cargo workspace root |
 | `crates/redsun-reports` | Rust types generated from the redsun report schemas, with real reports under `tests/data/` |
+| `crates/studio-core` | runs `python -m redsun plugins` in a session folder with a time limit and returns the report or one named `Failure`; `src/bin/stand_in.rs` is the test stand-in for Python |
 | `vendor/redsun` | git submodule of redsun, pinned to commit `65124500` |
 | `AGENTS.md` | the rules for agents and contributors |
 | `CLAUDE.md` | the single line `@AGENTS.md` |
@@ -22,7 +23,11 @@ After cloning, run `git submodule update --init`. A clone without its
 submodule does not build.
 
 Run `cargo test -p redsun-reports` to parse the saved real reports with the
-generated types. Later changes add each command here as it becomes runnable.
+generated types, and `cargo test -p studio-core` to run the core against a
+stand-in program. One more test reads a real session folder and is skipped
+unless asked for: `STUDIO_SESSION_FOLDER=<session folder> cargo test -p
+studio-core --test real -- --ignored`. Later changes add each command here as
+it becomes runnable.
 
 ## A session folder to test against
 
