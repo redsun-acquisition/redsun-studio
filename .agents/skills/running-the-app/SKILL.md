@@ -19,6 +19,7 @@ Rules and commands are in `AGENTS.md`. The screen has no automated tests, so thi
 | `session-a`, then at once the empty folder | The empty folder's result stays, even though `session-a` answers later. |
 | Any folder | No console window flashes while the folder is read. |
 | An error that is none of the five named failures | `Redsun Studio could not read this folder.` with the error below it. |
+| A report that lists refusals | The heading `Refused` with a table of kind, where and message. When the report has no plugins, the plugins table is not drawn. |
 
 - [ ] Stop the application and the dev server. Confirm that port 1420 is free.
 - [ ] For a pull request, take a screenshot of the report and of one failure.
@@ -27,4 +28,5 @@ Rules and commands are in `AGENTS.md`. The screen has no automated tests, so thi
 
 - The system folder dialog needs a person. An agent cannot click it; ask the person to pick the folders and to say what the window shows.
 - The last state cannot come from a folder. To see it, temporarily make `src/App.tsx` call a Tauri command that does not exist; the detail then reads `Command <name> not found`. Undo the edit afterwards.
+- The refusals state cannot come from a real folder either. To see it, temporarily make `src/App.tsx` use a hard-coded report in place of the `invoke` result, with one or two entries in `refusals`, once with a plugin and once with `plugins` empty. Undo the edit afterwards.
 - The failures `command_failed`, `timed_out` and `output_not_readable` need a redsun that misbehaves. The tests in `crates/studio-core/tests/run.rs` cover them with a stand-in program, so the walk does not.

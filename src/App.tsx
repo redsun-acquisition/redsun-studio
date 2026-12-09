@@ -23,46 +23,48 @@ function Report(props: { report: PluginsReport }) {
         when={props.report.plugins.length > 0 || props.report.refusals.length > 0}
         fallback={<p>No plugins are installed in this environment.</p>}
       >
-        <table>
-          <thead>
-            <tr>
-              <th>Plugin</th>
-              <th>Distribution</th>
-              <th>Version</th>
-            </tr>
-          </thead>
-          <For each={props.report.plugins}>
-            {(plugin) => (
-              <tbody>
-                <tr>
-                  <td>{plugin.plugin_name}</td>
-                  <td>{plugin.distribution ?? "-"}</td>
-                  <td>{plugin.version ?? "-"}</td>
-                </tr>
-                <tr>
-                  <td colspan="3">
-                    <For each={groups(plugin.entries)}>
-                      {([group, entries]) => (
-                        <>
-                          <h4>{group}</h4>
-                          <ul>
-                            <For each={entries}>
-                              {(entry) => (
-                                <li>
-                                  {entry.plugin_id} ({entry.class ?? entry.module ?? "-"})
-                                </li>
-                              )}
-                            </For>
-                          </ul>
-                        </>
-                      )}
-                    </For>
-                  </td>
-                </tr>
-              </tbody>
-            )}
-          </For>
-        </table>
+        <Show when={props.report.plugins.length > 0}>
+          <table>
+            <thead>
+              <tr>
+                <th>Plugin</th>
+                <th>Distribution</th>
+                <th>Version</th>
+              </tr>
+            </thead>
+            <For each={props.report.plugins}>
+              {(plugin) => (
+                <tbody>
+                  <tr>
+                    <td>{plugin.plugin_name}</td>
+                    <td>{plugin.distribution ?? "-"}</td>
+                    <td>{plugin.version ?? "-"}</td>
+                  </tr>
+                  <tr>
+                    <td colspan="3">
+                      <For each={groups(plugin.entries)}>
+                        {([group, entries]) => (
+                          <>
+                            <h4>{group}</h4>
+                            <ul>
+                              <For each={entries}>
+                                {(entry) => (
+                                  <li>
+                                    {entry.plugin_id} ({entry.class ?? entry.module ?? "-"})
+                                  </li>
+                                )}
+                              </For>
+                            </ul>
+                          </>
+                        )}
+                      </For>
+                    </td>
+                  </tr>
+                </tbody>
+              )}
+            </For>
+          </table>
+        </Show>
         <Show when={props.report.refusals.length > 0}>
           <h2>Refused</h2>
           <table>
@@ -117,7 +119,15 @@ export default function App() {
   let latestRead = 0;
 
   async function choose() {
-    const picked = await open({ directory: true });
+    let picked: string | null;
+    try {
+      picked = await open({ directory: true });
+    } catch (error) {
+      ++latestRead;
+      setFolder(null);
+      setOutcome({ message: describeError(error) });
+      return;
+    }
     if (picked === null) return;
     const read = ++latestRead;
     setFolder(picked);

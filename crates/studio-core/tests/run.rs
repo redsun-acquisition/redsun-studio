@@ -28,11 +28,27 @@ fn returns_a_report_on_exit_0() {
     assert!(!report.plugins.is_empty());
 }
 
-/// Return the report when the command exits with 1 after listing refusals.
+/// Return the report with its refusal when the command exits with 1.
 #[test]
 fn returns_a_report_with_refusals_on_exit_1() {
-    let report = report_file();
-    assert!(run(&["1", report.to_str().unwrap(), "0", "0"], LIMIT).is_ok());
+    let folder = TempDir::new().unwrap();
+    let mut report: serde_json::Value =
+        serde_json::from_str(&fs::read_to_string(report_file()).unwrap()).unwrap();
+    report["refusals"] = serde_json::json!([
+        {"kind": "manifest", "where": "example-plugin", "message": "skipped"}
+    ]);
+    let file = folder.path().join("report.json");
+    fs::write(&file, report.to_string()).unwrap();
+    let report = run_report(
+        stand_in(),
+        &["1", file.to_str().unwrap(), "0", "0"],
+        folder.path(),
+        LIMIT,
+    )
+    .unwrap();
+    assert_eq!(report.refusals.len(), 1);
+    let json = serde_json::to_value(&report).unwrap();
+    assert_eq!(json["refusals"][0]["where"], "example-plugin");
 }
 
 /// Name exit code 2 as a failed command and keep its standard error.
