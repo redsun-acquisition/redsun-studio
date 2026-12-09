@@ -68,7 +68,8 @@ session file for `check`.
 - What differs per platform sits in one function, so another platform adds a
   branch there.
 - Every failure is a named case of `Failure` with its own sentence on the
-  screen.
+  screen. An error that is not one of those cases shows the single sentence
+  `Redsun Studio could not read this folder.` with the error as its detail.
 - The submodule pin moves in a commit of its own.
 
 ## Conventions

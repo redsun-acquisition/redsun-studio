@@ -7,7 +7,12 @@ use studio_core::Failure;
 async fn read_plugins(folder: String) -> Result<PluginsReport, Failure> {
     tauri::async_runtime::spawn_blocking(move || studio_core::read_plugins(&PathBuf::from(folder)))
         .await
-        .expect("the thread reading the plugins panicked")
+        .unwrap_or_else(|error| {
+            Err(Failure::CommandFailed {
+                code: None,
+                detail: format!("Redsun Studio stopped while reading the folder: {error}"),
+            })
+        })
 }
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]

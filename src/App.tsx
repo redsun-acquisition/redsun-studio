@@ -1,10 +1,11 @@
 import { createSignal, For, Show } from "solid-js";
 import { invoke } from "@tauri-apps/api/core";
 import { open } from "@tauri-apps/plugin-dialog";
-import type { Entry, Failure, PluginsReport } from "./bindings/studio";
-import { describe } from "./messages";
+import type { Entry, PluginsReport } from "./bindings/studio";
+import { describeError } from "./messages";
 
-type Outcome = { report: PluginsReport } | { failure: Failure };
+type Message = { text: string; detail?: string };
+type Outcome = { report: PluginsReport } | { message: Message };
 
 function groups(entries: Entry[]): [string, Entry[]][] {
   const byGroup = new Map<string, Entry[]>();
@@ -90,11 +91,11 @@ function Report(props: { report: PluginsReport }) {
   );
 }
 
-function Failed(props: { failure: Failure }) {
+function Failed(props: { message: Message }) {
   return (
     <>
-      <p>{describe(props.failure).text}</p>
-      <Show when={describe(props.failure).detail}>
+      <p>{props.message.text}</p>
+      <Show when={props.message.detail}>
         {(detail) => <pre>{detail()}</pre>}
       </Show>
     </>
@@ -108,9 +109,9 @@ export default function App() {
     const o = outcome();
     return o && "report" in o ? o.report : undefined;
   };
-  const failure = () => {
+  const message = () => {
     const o = outcome();
-    return o && "failure" in o ? o.failure : undefined;
+    return o && "message" in o ? o.message : undefined;
   };
 
   let latestRead = 0;
@@ -125,7 +126,7 @@ export default function App() {
     try {
       result = { report: await invoke<PluginsReport>("read_plugins", { folder: picked }) };
     } catch (error) {
-      result = { failure: error as Failure };
+      result = { message: describeError(error) };
     }
     if (read === latestRead) setOutcome(result);
   }
@@ -147,7 +148,7 @@ export default function App() {
         )}
       </Show>
       <Show when={report()}>{(r) => <Report report={r()} />}</Show>
-      <Show when={failure()}>{(f) => <Failed failure={f()} />}</Show>
+      <Show when={message()}>{(m) => <Failed message={m()} />}</Show>
     </main>
   );
 }

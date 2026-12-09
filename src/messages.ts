@@ -29,3 +29,32 @@ export function describe(failure: Failure): { text: string; detail?: string } {
       };
   }
 }
+
+const failureKinds: Record<Failure["kind"], true> = {
+  no_environment: true,
+  redsun_not_installed: true,
+  command_failed: true,
+  timed_out: true,
+  output_not_readable: true,
+};
+
+function isFailure(value: unknown): value is Failure {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    "kind" in value &&
+    typeof value.kind === "string" &&
+    Object.hasOwn(failureKinds, value.kind)
+  );
+}
+
+export function describeError(error: unknown): { text: string; detail?: string } {
+  if (isFailure(error)) return describe(error);
+  return {
+    text: "Redsun Studio could not read this folder.",
+    detail:
+      typeof error === "object" && error !== null && !(error instanceof Error)
+        ? JSON.stringify(error)
+        : String(error),
+  };
+}
