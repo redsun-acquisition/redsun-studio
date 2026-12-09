@@ -1,0 +1,15 @@
+{
+  "redsun_version": "0.18.3.dev132+g65124500e",
+  "refusals": [],
+  "components": [
+    {
+      "name": "acquisition",
+      "group": "presenters",
+      "plugin_name": "redsun",
+      "plugin_id": "acquisition",
+      "class": "redsun.presenter._acquisition:AcquisitionPresenter",
+      "status": "passed"
+    }
+  ],
+  "lookups": []
+}

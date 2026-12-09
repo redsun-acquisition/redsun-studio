@@ -1,0 +1,226 @@
+{
+  "redsun_version": "0.18.3.dev132+g65124500e",
+  "refusals": [],
+  "plugin_name": "redsun",
+  "components": [
+    {
+      "group": "presenters",
+      "plugin_id": "acquisition",
+      "class": "redsun.presenter:AcquisitionPresenter",
+      "status": "passed",
+      "schema": {
+        "additionalProperties": false,
+        "dependentRequired": {
+          "plugin_id": [
+            "plugin_name"
+          ],
+          "plugin_name": [
+            "plugin_id"
+          ]
+        },
+        "patternProperties": {
+          "^plugin_(?!(name|id)$)": false
+        },
+        "properties": {
+          "plugin_name": {
+            "const": "redsun"
+          },
+          "plugin_id": {
+            "const": "acquisition"
+          },
+          "workers": {
+            "anyOf": [
+              {
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "How many worker processes the component's `ProcessExecutor` gets.",
+            "title": "Workers"
+          }
+        },
+        "title": "AcquisitionPresenterEntry",
+        "type": "object",
+        "required": [
+          "plugin_name",
+          "plugin_id"
+        ]
+      }
+    },
+    {
+      "group": "presenters",
+      "plugin_id": "lights",
+      "class": "redsun.presenter:LightPresenter",
+      "status": "passed",
+      "schema": {
+        "additionalProperties": false,
+        "dependentRequired": {
+          "plugin_id": [
+            "plugin_name"
+          ],
+          "plugin_name": [
+            "plugin_id"
+          ]
+        },
+        "patternProperties": {
+          "^plugin_(?!(name|id)$)": false
+        },
+        "properties": {
+          "plugin_name": {
+            "const": "redsun"
+          },
+          "plugin_id": {
+            "const": "lights"
+          },
+          "workers": {
+            "anyOf": [
+              {
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "How many worker processes the component's `ProcessExecutor` gets.",
+            "title": "Workers"
+          },
+          "include": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Include"
+          },
+          "timeout": {
+            "default": 10.0,
+            "title": "Timeout",
+            "type": "number"
+          }
+        },
+        "title": "LightPresenterEntry",
+        "type": "object",
+        "required": [
+          "plugin_name",
+          "plugin_id"
+        ]
+      }
+    },
+    {
+      "group": "presenters",
+      "plugin_id": "positioner",
+      "class": "redsun.presenter:PositionerPresenter",
+      "status": "passed",
+      "schema": {
+        "additionalProperties": false,
+        "dependentRequired": {
+          "plugin_id": [
+            "plugin_name"
+          ],
+          "plugin_name": [
+            "plugin_id"
+          ]
+        },
+        "patternProperties": {
+          "^plugin_(?!(name|id)$)": false
+        },
+        "properties": {
+          "plugin_name": {
+            "const": "redsun"
+          },
+          "plugin_id": {
+            "const": "positioner"
+          },
+          "workers": {
+            "anyOf": [
+              {
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "How many worker processes the component's `ProcessExecutor` gets.",
+            "title": "Workers"
+          },
+          "include": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Include"
+          },
+          "timeout": {
+            "default": 10.0,
+            "title": "Timeout",
+            "type": "number"
+          }
+        },
+        "title": "PositionerPresenterEntry",
+        "type": "object",
+        "required": [
+          "plugin_name",
+          "plugin_id"
+        ]
+      }
+    },
+    {
+      "group": "views",
+      "plugin_id": "acquisition",
+      "class": "redsun.view.qt.builtins:AcquisitionView",
+      "status": "failed",
+      "reason": "cannot import 'redsun.view.qt.builtins:AcquisitionView': No module named 'qtpy'"
+    },
+    {
+      "group": "views",
+      "plugin_id": "lights",
+      "class": "redsun.view.qt.builtins:LightView",
+      "status": "failed",
+      "reason": "cannot import 'redsun.view.qt.builtins:LightView': No module named 'qtpy'"
+    },
+    {
+      "group": "views",
+      "plugin_id": "log-window",
+      "class": "redsun.view.qt.builtins:LogWindowAction",
+      "status": "failed",
+      "reason": "cannot import 'redsun.view.qt.builtins:LogWindowAction': No module named 'qtpy'"
+    },
+    {
+      "group": "views",
+      "plugin_id": "logs",
+      "class": "redsun.view.qt.builtins:LogView",
+      "status": "failed",
+      "reason": "cannot import 'redsun.view.qt.builtins:LogView': No module named 'qtpy'"
+    },
+    {
+      "group": "views",
+      "plugin_id": "positioner",
+      "class": "redsun.view.qt.builtins:PositionerView",
+      "status": "failed",
+      "reason": "cannot import 'redsun.view.qt.builtins:PositionerView': No module named 'qtpy'"
+    }
+  ]
+}

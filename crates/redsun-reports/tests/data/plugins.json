@@ -1,0 +1,78 @@
+{
+  "redsun_version": "0.18.3.dev132+g65124500e",
+  "refusals": [],
+  "plugins": [
+    {
+      "plugin_name": "redsun",
+      "distribution": "redsun",
+      "version": "0.18.3.dev132+g65124500e",
+      "entries": [
+        {
+          "group": "presenters",
+          "plugin_id": "acquisition",
+          "class": "redsun.presenter:AcquisitionPresenter"
+        },
+        {
+          "group": "presenters",
+          "plugin_id": "lights",
+          "class": "redsun.presenter:LightPresenter"
+        },
+        {
+          "group": "presenters",
+          "plugin_id": "positioner",
+          "class": "redsun.presenter:PositionerPresenter"
+        },
+        {
+          "group": "views",
+          "plugin_id": "acquisition",
+          "class": "redsun.view.qt.builtins:AcquisitionView"
+        },
+        {
+          "group": "views",
+          "plugin_id": "lights",
+          "class": "redsun.view.qt.builtins:LightView"
+        },
+        {
+          "group": "views",
+          "plugin_id": "log-window",
+          "class": "redsun.view.qt.builtins:LogWindowAction"
+        },
+        {
+          "group": "views",
+          "plugin_id": "logs",
+          "class": "redsun.view.qt.builtins:LogView"
+        },
+        {
+          "group": "views",
+          "plugin_id": "positioner",
+          "class": "redsun.view.qt.builtins:PositionerView"
+        },
+        {
+          "group": "stacks",
+          "plugin_id": "acquisition",
+          "class": "redsun.view.qt.builtins:AcquisitionStack"
+        },
+        {
+          "group": "stacks",
+          "plugin_id": "lights",
+          "class": "redsun.view.qt.builtins:LightStack"
+        },
+        {
+          "group": "stacks",
+          "plugin_id": "positioner",
+          "class": "redsun.view.qt.builtins:PositionerStack"
+        },
+        {
+          "group": "hooks",
+          "plugin_id": "napari",
+          "class": "redsun.qt.styles.napari:NapariStyle"
+        },
+        {
+          "group": "hooks",
+          "plugin_id": "qlementine",
+          "class": "redsun.qt.styles.qlementine:QlementineStyle"
+        }
+      ]
+    }
+  ]
+}

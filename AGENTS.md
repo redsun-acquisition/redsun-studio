@@ -8,7 +8,8 @@ contributors. No other file restates them.
 
 | Path | Responsibility |
 | --- | --- |
-| `Cargo.toml` | Cargo workspace root; `members` is empty until crates are added |
+| `Cargo.toml` | Cargo workspace root |
+| `crates/redsun-reports` | Rust types generated from the redsun report schemas, with real reports under `tests/data/` |
 | `vendor/redsun` | git submodule of redsun, pinned to commit `65124500` |
 | `AGENTS.md` | the rules for agents and contributors |
 | `CLAUDE.md` | the single line `@AGENTS.md` |
@@ -20,8 +21,8 @@ Later changes add their rows here.
 After cloning, run `git submodule update --init`. A clone without its
 submodule does not build.
 
-No build or check command exists yet. Later changes add each command here
-as it becomes runnable.
+Run `cargo test -p redsun-reports` to parse the saved real reports with the
+generated types. Later changes add each command here as it becomes runnable.
 
 ## A session folder to test against
 
