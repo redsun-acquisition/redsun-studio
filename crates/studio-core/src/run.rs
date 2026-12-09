@@ -46,6 +46,7 @@ pub fn run_report(
     command
         .args(args)
         .current_dir(folder)
+        .env("PYTHONIOENCODING", "utf-8")
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped());
