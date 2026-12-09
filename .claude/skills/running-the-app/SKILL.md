@@ -17,7 +17,7 @@ Rules and commands are in `AGENTS.md`. The screen has no automated tests, so thi
 | The empty folder | `This folder has no Python environment. Redsun Studio looked for` and the path of the Python it looked for. |
 | Cancel the dialog while a report is shown | The report stays as it was. |
 | `session-a`, then at once the empty folder | The empty folder's result stays, even though `session-a` answers later. |
-| Any folder | No console window flashes while the folder is read. |
+| Any folder, in a release build | No console window flashes while the folder is read. |
 | An error that is none of the five named failures | `Redsun Studio could not read this folder.` with the error below it. |
 | A report that lists refusals | The heading `Refused` with a table of kind, where and message. When the report has no plugins, the plugins table is not drawn. |
 
@@ -26,6 +26,7 @@ Rules and commands are in `AGENTS.md`. The screen has no automated tests, so thi
 
 ## Gotchas
 
+- The console window check needs a release build. A debug build, which is what `npm run tauri dev` runs, has a console of its own, so a child process shares it and nothing flashes whether or not the code hides the window. Build with `npm run tauri build -- --no-bundle`, which builds in release mode, and start `target/release/redsun-studio.exe`.
 - The system folder dialog needs a person. An agent cannot click it; ask the person to pick the folders and to say what the window shows.
 - The last state cannot come from a folder. To see it, temporarily make `src/App.tsx` call a Tauri command that does not exist; the detail then reads `Command <name> not found`. Undo the edit afterwards.
 - The refusals state cannot come from a real folder either. To see it, temporarily make `src/App.tsx` use a hard-coded report in place of the `invoke` result, with one or two entries in `refusals`, once with a plugin and once with `plugins` empty. Undo the edit afterwards.

@@ -9,7 +9,7 @@ Rules and check commands are in `AGENTS.md`. This skill only puts a fresh clone 
 - [ ] Check that `git`, `cargo`, `node` and `uv` each answer `--version`. Tell the person which one is missing and do not install it. Stop there, unless only `uv` is missing: it is needed only for the session folder recipe, so the other steps can go on.
 - [ ] Run `git submodule update --init`.
 - [ ] Run `npm install`.
-- [ ] Run the checks listed under "Build and check" in `AGENTS.md`. The first Rust build takes minutes.
+- [ ] Run the checks listed under "Build and check" in `AGENTS.md`: the format check, clippy, the workspace tests, `npx tsc --noEmit` and the debug build. Do not run `npm run tauri dev` or the opt-in test that needs a session folder. The first Rust build takes minutes.
 - [ ] Offer the optional aids below, one at a time.
 
 ## Optional aids

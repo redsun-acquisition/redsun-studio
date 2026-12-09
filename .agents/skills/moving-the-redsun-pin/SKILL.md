@@ -4,7 +4,7 @@ description: Use this skill when redsun-studio has to read a newer redsun, for e
 compatibility: Needs git, Rust, Node and uv on Windows, and network access to fetch redsun.
 ---
 
-Rules and check commands are in `AGENTS.md`, including the invariant that the pin moves in a commit that holds only the pin and the changes the move needs. Work on a branch named by the convention there.
+Rules and check commands are in `AGENTS.md`, including the invariant that the pin moves in a commit that holds the pin and only the changes the move needs. Work on a branch named by the convention there.
 
 - [ ] Check out the new commit in `vendor/redsun`: `git -C vendor/redsun fetch`, then `git -C vendor/redsun checkout <commit>`.
 - [ ] Open `crates/redsun-reports/src/lib.rs`. If redsun moved a schema file under `vendor/redsun/schemas`, fix the three `schema` paths there.
@@ -20,6 +20,7 @@ Rules and check commands are in `AGENTS.md`, including the invariant that the pi
 
 ## Gotchas
 
+- A new named type in the plugins schema must be added by hand to the list of types in `crates/studio-core/tests/bindings.rs`. The test writes only the types on that list, so `tsc` otherwise fails with `Cannot find name`.
 - The saved reports must come from the same commit as the pin. A session folder made at an older commit saves old reports, and the tests still pass against the old types.
 - A report that no longer parses means its shape changed, and the screen needs a look. Do not edit the saved file to make it parse.
 - `redsun describe` can exit with code 1 and still print a full report on standard output. That is not a failure; save the output.

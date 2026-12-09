@@ -31,7 +31,7 @@ Later changes add their rows here.
 ## Build and check
 
 After cloning, run `git submodule update --init`. A clone without its
-submodule does not build.
+submodule does not build. Commands are written for Git Bash.
 
 Run `cargo test -p redsun-reports` to parse the saved real reports with the
 generated types, and `cargo test -p studio-core` to run the core against a
@@ -47,8 +47,7 @@ does not return, and the first build compiles for several minutes. Check the
 front end with `npx tsc --noEmit`, and the Rust code with
 `cargo fmt --all --check`, `cargo clippy --workspace --all-targets -- -D warnings`
 and `cargo test --workspace`. `npm run tauri build -- --debug --no-bundle`
-builds the executable without an installer. Later changes add each command
-here as it becomes runnable.
+builds the executable without an installer.
 
 A change a user notices gets an entry file in `changelog.d/` named
 `<pull request number>.<type>.md`.
@@ -74,8 +73,8 @@ session file for `check`.
 - Only Rust reads redsun's JSON.
 - `src/bindings/studio.ts` and the types of `redsun-reports` are generated.
   Never edit them by hand.
-- What differs per platform sits in one function, so another platform adds a
-  branch there.
+- Each thing that differs per platform sits in one function, so another
+  platform adds a branch there.
 - Every failure is a named case of `Failure` with its own sentence on the
   screen. An error that is not one of those cases shows the single sentence
   `Redsun Studio could not read this folder.` with the error as its detail.
