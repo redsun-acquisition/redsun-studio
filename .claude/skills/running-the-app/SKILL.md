@@ -13,7 +13,7 @@ Rules and commands are in `AGENTS.md`. The screen has no automated tests, so thi
 | Pick | The window shows |
 | --- | --- |
 | `session-a` | The folder path, then `redsun` with its version, then a table with at least one plugin and its entries listed under group headings. |
-| `session-b` | `The environment in this folder does not have redsun installed.` with Python's message below it. |
+| `session-b` | `redsun could not start in this folder's environment. It may not be installed, or a package it needs may be missing or broken.` with Python's message below it. |
 | The empty folder | `This folder has no Python environment. Redsun Studio looked for` and the path of the Python it looked for. |
 | Cancel the dialog while a report is shown | The report stays as it was. |
 | `session-a`, then at once the empty folder | The empty folder's result stays, even though `session-a` answers later. |

@@ -5,6 +5,7 @@ pub enum Failure {
     NoEnvironment {
         expected: String,
     },
+    /// Python ended with exit code 1 before printing anything.
     RedsunNotInstalled {
         detail: String,
     },

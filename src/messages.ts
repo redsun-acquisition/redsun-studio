@@ -8,14 +8,15 @@ export function describe(failure: Failure): { text: string; detail?: string } {
       };
     case "redsun_not_installed":
       return {
-        text: "The environment in this folder does not have redsun installed.",
+        text: "redsun could not start in this folder's environment. It may not be installed, or a package it needs may be missing or broken.",
         detail: failure.detail,
       };
     case "command_failed":
       return {
-        text: `redsun stopped with an error${
-          typeof failure.code === "number" ? ` (exit code ${failure.code})` : ""
-        }.`,
+        text:
+          typeof failure.code === "number"
+            ? `redsun stopped with an error (exit code ${failure.code}).`
+            : "redsun could not be run.",
         detail: failure.detail,
       };
     case "timed_out":
