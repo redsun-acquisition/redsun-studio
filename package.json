@@ -1,0 +1,23 @@
+{
+  "name": "redsun-studio",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "tauri": "tauri"
+  },
+  "dependencies": {
+    "@solidjs/web": "2.0.4",
+    "@tauri-apps/api": "^2.13.0",
+    "@tauri-apps/plugin-dialog": "^2.9.0",
+    "solid-js": "2.0.4"
+  },
+  "devDependencies": {
+    "@solidjs/vite-plugin": "3.0.1",
+    "@tauri-apps/cli": "^2.13.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  }
+}

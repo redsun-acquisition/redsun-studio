@@ -1,0 +1,153 @@
+import { createSignal, For, Show } from "solid-js";
+import { invoke } from "@tauri-apps/api/core";
+import { open } from "@tauri-apps/plugin-dialog";
+import type { Entry, Failure, PluginsReport } from "./bindings/studio";
+import { describe } from "./messages";
+
+type Outcome = { report: PluginsReport } | { failure: Failure };
+
+function groups(entries: Entry[]): [string, Entry[]][] {
+  const byGroup = new Map<string, Entry[]>();
+  for (const entry of entries) {
+    byGroup.set(entry.group, [...(byGroup.get(entry.group) ?? []), entry]);
+  }
+  return [...byGroup];
+}
+
+function Report(props: { report: PluginsReport }) {
+  return (
+    <>
+      <p>redsun {props.report.redsun_version}</p>
+      <Show
+        when={props.report.plugins.length > 0 || props.report.refusals.length > 0}
+        fallback={<p>No plugins are installed in this environment.</p>}
+      >
+        <table>
+          <thead>
+            <tr>
+              <th>Plugin</th>
+              <th>Distribution</th>
+              <th>Version</th>
+            </tr>
+          </thead>
+          <For each={props.report.plugins}>
+            {(plugin) => (
+              <tbody>
+                <tr>
+                  <td>{plugin.plugin_name}</td>
+                  <td>{plugin.distribution ?? "-"}</td>
+                  <td>{plugin.version ?? "-"}</td>
+                </tr>
+                <tr>
+                  <td colspan="3">
+                    <For each={groups(plugin.entries)}>
+                      {([group, entries]) => (
+                        <>
+                          <h4>{group}</h4>
+                          <ul>
+                            <For each={entries}>
+                              {(entry) => (
+                                <li>
+                                  {entry.plugin_id} ({entry.class ?? entry.module ?? "-"})
+                                </li>
+                              )}
+                            </For>
+                          </ul>
+                        </>
+                      )}
+                    </For>
+                  </td>
+                </tr>
+              </tbody>
+            )}
+          </For>
+        </table>
+        <Show when={props.report.refusals.length > 0}>
+          <h2>Refused</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Kind</th>
+                <th>Where</th>
+                <th>Message</th>
+              </tr>
+            </thead>
+            <tbody>
+              <For each={props.report.refusals}>
+                {(refusal) => (
+                  <tr>
+                    <td>{refusal.kind}</td>
+                    <td>{refusal.where}</td>
+                    <td>{refusal.message}</td>
+                  </tr>
+                )}
+              </For>
+            </tbody>
+          </table>
+        </Show>
+      </Show>
+    </>
+  );
+}
+
+function Failed(props: { failure: Failure }) {
+  return (
+    <>
+      <p>{describe(props.failure).text}</p>
+      <Show when={describe(props.failure).detail}>
+        {(detail) => <pre>{detail()}</pre>}
+      </Show>
+    </>
+  );
+}
+
+export default function App() {
+  const [folder, setFolder] = createSignal<string | null>(null);
+  const [outcome, setOutcome] = createSignal<Outcome | null>(null);
+  const report = () => {
+    const o = outcome();
+    return o && "report" in o ? o.report : undefined;
+  };
+  const failure = () => {
+    const o = outcome();
+    return o && "failure" in o ? o.failure : undefined;
+  };
+
+  let latestRead = 0;
+
+  async function choose() {
+    const picked = await open({ directory: true });
+    if (picked === null) return;
+    const read = ++latestRead;
+    setFolder(picked);
+    setOutcome(null);
+    let result: Outcome;
+    try {
+      result = { report: await invoke<PluginsReport>("read_plugins", { folder: picked }) };
+    } catch (error) {
+      result = { failure: error as Failure };
+    }
+    if (read === latestRead) setOutcome(result);
+  }
+
+  return (
+    <main>
+      <h1>Redsun Studio</h1>
+      <button type="button" onClick={choose}>
+        Choose a session folder
+      </button>
+      <Show when={folder()}>
+        {(path) => (
+          <>
+            <p class="folder">{path()}</p>
+            <Show when={outcome() === null}>
+              <p>Reading...</p>
+            </Show>
+          </>
+        )}
+      </Show>
+      <Show when={report()}>{(r) => <Report report={r()} />}</Show>
+      <Show when={failure()}>{(f) => <Failed failure={f()} />}</Show>
+    </main>
+  );
+}
