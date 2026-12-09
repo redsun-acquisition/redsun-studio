@@ -25,4 +25,6 @@ cargo fmt --all --check
 cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
 npx tsc --noEmit
+npm run tauri build -- --debug --no-bundle
+diff -r .agents/skills .claude/skills
 ```

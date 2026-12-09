@@ -21,6 +21,8 @@ New clone: run the setting-up skill first.
 | `vendor/redsun` | git submodule of redsun, pinned to commit `65124500` |
 | `.agents/skills/` | the skills, one folder each with a `SKILL.md` |
 | `.claude/skills/`, `.claude/agents/` | the copy of `.agents/skills/` for Claude Code, and its subagent `reviewer` |
+| `.github/workflows/ci.yml` | the CI workflow: runs the checks below on Windows for pull requests and pushes to `main` |
+| `towncrier.toml`, `changelog.d/` | the changelog setup and its entry files |
 | `AGENTS.md` | the rules for agents and contributors |
 | `CLAUDE.md` | the single line `@AGENTS.md` |
 
@@ -47,6 +49,9 @@ front end with `npx tsc --noEmit`, and the Rust code with
 and `cargo test --workspace`. `npm run tauri build -- --debug --no-bundle`
 builds the executable without an installer. Later changes add each command
 here as it becomes runnable.
+
+A change a user notices gets an entry file in `changelog.d/` named
+`<pull request number>.<type>.md`.
 
 ## A session folder to test against
 
@@ -99,7 +104,8 @@ session file for `check`.
 
 `.agents/skills/` is the source of the skills and `.claude/skills/` is its
 copy. After a change, copy the folder again and check that
-`diff -r .agents/skills .claude/skills` prints nothing.
+`diff -r .agents/skills .claude/skills` prints nothing, and that `uvx --from "git+https://github.com/agentskills/agentskills@83021e2be457a9b6679148719c1f6074f0ad975e#subdirectory=skills-ref" skills-ref validate <folder>`
+accepts each folder of `.agents/skills/`.
 
 ## Updating this guide
 

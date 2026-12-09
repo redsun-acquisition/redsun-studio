@@ -1,0 +1,13 @@
+[tool.towncrier]
+name = "Redsun Studio"
+directory = "changelog.d"
+filename = "CHANGELOG.md"
+start_string = "<!-- towncrier release notes start -->\n"
+title_format = "## [{version}](https://github.com/redsun-acquisition/redsun-studio/releases/tag/v{version}) - {project_date}"
+issue_format = "[#{issue}](https://github.com/redsun-acquisition/redsun-studio/pull/{issue})"
+ignore = []
+
+[[tool.towncrier.type]]
+directory = "feature"
+name = "Features"
+showcontent = true
