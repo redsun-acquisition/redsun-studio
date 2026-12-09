@@ -20,7 +20,7 @@ export type Plugin = {
 /**
  *The distribution that installs the plugin; absent when it is unknown.
  */
-distribution: string | null, 
+distribution?: string, 
 /**
  *What the manifest lists, by group and then by id.
  */
@@ -32,13 +32,13 @@ plugin_name: string,
 /**
  *The version of that distribution.
  */
-version: string | null, };
+version?: string, };
 
 export type Entry = { 
 /**
  *The class the entry names, as `module:ClassName`; absent for a service.
  */
-class: string | null, 
+class?: string, 
 /**
  *The group of the manifest the entry is listed under.
  */
@@ -46,7 +46,7 @@ group: Group,
 /**
  *The module a service is run from; absent for every other group.
  */
-module: string | null, 
+module?: string, 
 /**
  *The id a session file gives as `plugin_id`.
  */

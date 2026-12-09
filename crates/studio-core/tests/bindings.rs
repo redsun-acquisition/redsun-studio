@@ -39,3 +39,20 @@ fn bindings_match_rust_types() {
         "run UPDATE_BINDINGS=1 cargo test -p studio-core --test bindings"
     );
 }
+
+/// Leave out the optional report fields that are missing instead of writing null.
+#[test]
+fn omits_optional_fields_that_are_missing() {
+    let plugin: Plugin = serde_json::from_value(serde_json::json!({
+        "plugin_name": "p",
+        "entries": [{"group": "views", "plugin_id": "i"}],
+    }))
+    .unwrap();
+    let json = serde_json::to_value(&plugin).unwrap();
+    let plugin_keys = json.as_object().unwrap();
+    assert!(!plugin_keys.contains_key("distribution"));
+    assert!(!plugin_keys.contains_key("version"));
+    let entry_keys = json["entries"][0].as_object().unwrap();
+    assert!(!entry_keys.contains_key("class"));
+    assert!(!entry_keys.contains_key("module"));
+}

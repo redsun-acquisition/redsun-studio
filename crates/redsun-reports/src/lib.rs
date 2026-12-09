@@ -1,7 +1,7 @@
 pub mod plugins {
     typify::import_types!(
         schema = "../../vendor/redsun/schemas/plugins-report.schema.json",
-        derives = [ts_rs::TS]
+        attrs = [#[derive(ts_rs::TS)], #[ts(optional_fields)]]
     );
 }
 
