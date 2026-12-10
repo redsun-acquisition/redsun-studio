@@ -1,0 +1,3 @@
+[submodule "vendor/redsun"]
+	path = vendor/redsun
+	url = https://github.com/redsun-acquisition/redsun

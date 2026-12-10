@@ -1,0 +1,27 @@
+body {
+  font-family: system-ui, sans-serif;
+  margin: 1rem 1.5rem;
+}
+
+.folder {
+  font-family: ui-monospace, monospace;
+}
+
+table {
+  border-collapse: collapse;
+  margin-bottom: 1rem;
+}
+
+th,
+td {
+  border: 1px solid #bbb;
+  padding: 0.25rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+pre {
+  background: #f3f3f3;
+  padding: 0.75rem;
+  white-space: pre-wrap;
+}

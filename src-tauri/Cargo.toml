@@ -1,0 +1,18 @@
+[package]
+name = "redsun-studio"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[lib]
+name = "redsun_studio_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+redsun-reports = { path = "../crates/redsun-reports" }
+studio-core = { path = "../crates/studio-core" }
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
